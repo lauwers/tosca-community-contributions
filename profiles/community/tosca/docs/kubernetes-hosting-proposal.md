@@ -290,6 +290,24 @@ adoption a prerequisite for testing the proposal exactly as written.
    Timing decides the rest: the insertion is free while the technology column holds one hosting
    capability and nothing has adopted it, and dearer with each technology profile that picks one.
    The TC should settle it with this proposal rather than after it.
+   The abstract column already has such a type, which is the nearest precedent for one here.
+   `community.tosca.abstract.base` declares `Host`, derived from that column's `Container`, as the
+   ability of a platform to host other nodes: applications, data, networks and other platforms.
+   Every abstract platform type advertises it as its `host` capability. The technology column holds
+   `Container`, `Feature` and `Partner`, each hosting capability derived straight from `Container`,
+   so what this question asks is that the technology column gain what the abstract column settled
+   already. Three things follow from that. The two columns should carry one name for the concept,
+   since parallel copies under one name are what they are for. `Hosting` is the better of the two
+   names: a requirement is conventionally named `host` and so is the capability an advertiser
+   declares, so `host: {type: Host}` gives one word to three things, and a capability type names an
+   ability rather than the node that has it, which is what `Host`'s own description says it is.
+   Renaming it costs nothing today, since `0.2` is unreleased and the type's only occurrence is its
+   own declaration, and more with each profile that adopts it, which is the same timing this
+   question turns on. And the abstract column has the type without the map: `Platform`,
+   `ServerPlatform`, `VirtualizationPlatform` and `ContainerPlatform` all declare the login as a
+   node property beside the capability, so settling this question in the affirmative is work in both
+   columns rather than one. The mechanism for that work exists already, since a substituting
+   template's property mapping may be keyed by a capability path.
 3. **Which kinds the `key_schema` admits.** `kubeconfig` alone, as above, or the list N19 settled
    for `ContainerPlatform`, which also covers a token and a client certificate.
 4. **Whether `io.kubernetes` keeps hand edits.** The `cluster` requirement is generated, so either
