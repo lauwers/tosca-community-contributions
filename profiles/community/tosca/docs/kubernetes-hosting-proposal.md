@@ -273,17 +273,20 @@ adoption a prerequisite for testing the proposal exactly as written.
 1. **The name.** `Kubernetes` leaves the generated profiles untouched; `KubernetesHosting` reads
    better as a capability.
 2. **Whether a general hosting capability declares the map, which the Kubernetes one narrows.**
-   The prototype argues for it, and says where it has to sit. Of the four capability types deriving
-   from `Container` in the implementation prototyped here, two are things a consumer authenticates
-   to -- this Kubernetes hosting, and the runtime a machine advertises -- and two are not: you
-   authenticate to the cluster that holds a namespace rather than to the namespace, and a packet
-   filter is reached through the machine enforcing it. So a general hosting capability is neither
-   `Container` nor a renaming of it. It is an intermediate type between `Container` and the ones a
-   consumer authenticates to, declaring the map with its keys left open and each specialization
-   narrowing them, which is the arrangement N19 settled for `ContainerPlatform` and `core` already
-   uses for a principal's port. What it buys is one declaration of what a credentials map is, so
-   that two technologies cannot drift apart on it; what it costs is an insertion into a published
-   hierarchy, and a property added to it later reaches every technology that derived from it.
+   The prototype argues for it, and says where it has to sit. Seven capability types derive from
+   `Container` in the implementation prototyped here, and three of them already declare a
+   credentials map of their own: this Kubernetes hosting, the runtime a machine advertises, and an
+   OCI registry a publisher deposits into. The other four are containment a consumer never
+   authenticates to -- you authenticate to the cluster that holds a namespace rather than to the
+   namespace, and a packet filter is reached through the machine enforcing it. So a general hosting
+   capability is neither `Container` nor a renaming of it. It is an intermediate type between
+   `Container` and the ones a consumer authenticates to, declaring the map with its keys left open
+   and each specialization narrowing them, which is the arrangement N19 settled for
+   `ContainerPlatform` and `core` already uses for a principal's port. What it buys is one
+   declaration of what a credentials map is: the three had already drifted to two different entry
+   schemas, one requiring the principal's name and one leaving it out, for reasons each is right
+   about separately. What it costs is an insertion into a published hierarchy, and a property added
+   to it later reaches every technology that derived from it.
    Timing decides the rest: the insertion is free while the technology column holds one hosting
    capability and nothing has adopted it, and dearer with each technology profile that picks one.
    The TC should settle it with this proposal rather than after it.
@@ -300,12 +303,12 @@ adoption a prerequisite for testing the proposal exactly as written.
    I73 asks whether a management address is a third, since reaching a cluster needs an address as
    well as a credential. The prototype's answer is that it is not, on the evidence of its own
    readers. The implementation's management address is a system-view property of its abstract
-   platform, assigned by a realization, and nothing reads it through an expression anywhere; the address its
-   artifacts use to reach a host is an endpoint's, already a capability property, and already read
-   through the capability one line above the credential. For Kubernetes the question does not arise
-   at all, because the kubeconfig carries the address with the credential. A fact belongs on the
-   hosting capability when a consumer reads it across the requirement, and this one is read by the
-   orchestrator instead.
+   platform, assigned by a realization, and nothing reads it through an expression anywhere; the
+   address its artifacts use to reach a host is an endpoint's, already a capability property, and
+   already read through the capability one line above the credential. For Kubernetes the question
+   does not arise at all, because the kubeconfig carries the address with the credential. A fact
+   belongs on the hosting capability when a consumer reads it across the requirement, and this one
+   is read by the orchestrator instead.
 6. **Whether the specification says enough about a mapped requirement whose target is
    substituted.** §15.1 gives the purposes of the mappings and §15.5.4 the mapping rules, but
    neither states that a mapped requirement is resolved into the target's realization when the
