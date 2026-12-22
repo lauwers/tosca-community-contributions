@@ -101,6 +101,20 @@ relationship_types:
   platform, which is a property of the platform, though it usually names one of the addresses of
   one of its links. A network's address range, gateway and VLAN are the network's, shared by
   every link to it.
+- **A realization reads them through its property mappings.** A realization of a `Platform`
+  maps `links-to` onto a requirement of an interface node of its own, and a property mapping,
+  whose key is a path from the substituted node, carries each link's values into an input:
+
+  ```yaml
+  substitution_mappings:
+    properties:
+      [RELATIONSHIP, links-to, ALL, mac-address]: interface_macs
+    requirements:
+      - [links-to, UNBOUNDED]: [interface, $relationship_index, link]
+  ```
+
+  The interface node counted from that input reads entry `$node_index` of it, which is the link
+  its own `link` requirement is mapped from.
 - **Validation a processor may add.** With the address typed and the network's `cidr-block`
   known, a processor can check that every address of a link is within the range of the network
   it links to. TOSCA has no built-in function that tests whether an address is in a range, so
@@ -108,16 +122,9 @@ relationship_types:
 
 ## Questions for the discussion
 
-1. **Reading across a substitution.** A realization of a `Platform` maps `links-to` onto a
-   requirement of a node of its own, an interface node, and reads the attachment across it.
-   §15.5's requirement mappings do not say whether the properties of the substituted node's
-   relationship can be read from the realization's side of the mapping, and at least one
-   implementation does not follow the mapping for property reads. This proposal is useful
-   without it, to processors and to non-substituting templates, but a realization needs it to
-   read the values where they are declared.
-2. **One address or a list.** A list covers dual-stack interfaces and secondary addresses at the
+1. **One address or a list.** A list covers dual-stack interfaces and secondary addresses at the
    cost of an index in every expression that reads the common single address.
-3. **The prefix length.** An address is stated without its prefix length here, since the
+2. **The prefix length.** An address is stated without its prefix length here, since the
    network's `cidr-block` carries it. An attachment to a network that does not state a range
    would need it on the link instead.
 

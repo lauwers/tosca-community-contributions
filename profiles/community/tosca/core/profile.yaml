@@ -23,6 +23,24 @@ data_types:
     derived_from: string
     validation:
       $matches: [$value, "^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"]
+  IPAddress:
+    description: >-
+      An IP address: an IPv4 address in dotted-decimal form, or an IPv6
+      address without the brackets a URL puts around it.
+    derived_from: string
+    # IPv6 is checked for its characters only, not its structure, as SshUrl
+    # checks an IPv6 host; IPv4 stays for a value that must be IPv4.
+    validation:
+      $or:
+        - $matches: [$value, "^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"]
+        - $matches: [$value, "^[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*$"]
+  MacAddress:
+    description: >-
+      A hardware (MAC) address: six two-digit hexadecimal octets separated by
+      colons, as in 00:0c:29:0b:cc:1a.
+    derived_from: string
+    validation:
+      $matches: [$value, "^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$"]
   Port:
     description: >-
       The Port type defines integer that contain valid ports

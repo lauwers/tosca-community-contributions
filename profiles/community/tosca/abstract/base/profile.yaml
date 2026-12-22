@@ -110,11 +110,31 @@ relationship_types:
   LinksTo:
     description: >-
       Used for Relationship between nodes derived from the abstract
-      Platform and Netork node types defined here
+      Platform and Netork node types defined here. Carries the platform's
+      attachment to the network: the interface that attaches it and the
+      addresses that interface holds there.
     metadata:
       relationship-kind: dependency
     derived_from: DependsOn
     properties:
+      mac-address:
+        description: >-
+          The permanent hardware address of the platform's interface on the
+          network, which identifies the interface on the platform. Supplied
+          where the interface exists before the platform is provisioned and
+          must be found; left unset where the realization creates the
+          interface.
+        type: MacAddress
+        required: false
+      addresses:
+        description: >-
+          The addresses the platform's interface holds on the network.
+          Supplied where the addressing is engineered; where the network
+          assigns them, the realization populates the attribute of the same
+          name with the addresses assigned.
+        type: list
+        entry_schema: IPAddress
+        required: false
       implementation-details:
         type: YAML
         required: false
