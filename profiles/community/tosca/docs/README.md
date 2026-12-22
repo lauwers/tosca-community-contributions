@@ -70,6 +70,9 @@ lives and what it may claim.
   in an Administrator View profile may carry: no deployment order, but operations
   that run once both ends exist, so two nodes that configure each other need not
   form a cycle of dependencies.
+- **[link-attachment-proposal.md](link-attachment-proposal.md)** — typed properties
+  on `LinksTo` for a platform's attachment to a network: the permanent hardware
+  address that identifies its interface, and the addresses the interface holds.
 - **[versioning.md](versioning.md)** — when a profile's version changes, what a
   version means to someone importing it, and what the community promises across
   versions.
